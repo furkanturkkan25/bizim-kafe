@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d2226">
+  <title>Bizim Kafe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main id="app">
+    <section class="screen scene" data-screen="scene">
+      <header class="scene-head">
+        <p class="scene-place" id="scenePlace"></p>
+        <div class="progress" id="progress" aria-hidden="true"></div>
+      </header>
+
+      <div class="stage" id="stage">
+        <p class="stage-tip" id="stageTip">Gitmek istediğin yere dokun</p>
+      </div>
+
+      <div class="scene-body" aria-live="polite">
+        <p class="objective" id="objective"><span>Görev</span><span id="objectiveText"></span></p>
+        <p class="bubble" id="bubble" hidden>
+          <span class="bubble-who" id="bubbleWho"></span>
+          <span class="bubble-text" id="bubbleText"></span>
+        </p>
+        <h1 class="scene-title" id="sceneTitle"></h1>
+        <p class="hint" id="sceneHint" hidden></p>
+
+        <form class="answer" id="answerForm" autocomplete="off" hidden>
+          <input id="answerInput" type="text" enterkeyhint="go" autocapitalize="off" spellcheck="false" aria-label="Cevap">
+          <button type="submit">Söyle</button>
+        </form>
+        <p class="answer-note" id="answerNote"></p>
+
+        <button type="button" class="action" id="actionBtn" hidden></button>
+      </div>
+    </section>
+
+    <section class="screen pay" data-screen="pay" aria-label="Kartla ödeme">
+      <header class="scene-head">
+        <p class="scene-place">Kasa</p>
+      </header>
+
+      <div class="pay-intro">
+        <h1 class="scene-title">Kartla öde</h1>
+        <p class="hint">Şifre: tatilimizin günü ve ayı</p>
+      </div>
+
+      <div class="pos" id="pos">
+        <div class="pos-screen">
+          <p class="pos-line"><span>Soğuk Kahve</span><span>₺85,00</span></p>
+          <p class="pos-prompt" id="posPrompt">PIN GİRİN</p>
+          <div class="pos-dots" id="posDots" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="pos-keys" id="posKeys">
+          <button type="button" data-key="1">1</button>
+          <button type="button" data-key="2">2</button>
+          <button type="button" data-key="3">3</button>
+          <button type="button" data-key="4">4</button>
+          <button type="button" data-key="5">5</button>
+          <button type="button" data-key="6">6</button>
+          <button type="button" data-key="7">7</button>
+          <button type="button" data-key="8">8</button>
+          <button type="button" data-key="9">9</button>
+          <button type="button" class="pos-erase" data-key="erase">Sil</button>
+          <button type="button" data-key="0">0</button>
+          <span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen lock" data-screen="lock" aria-label="Telefon kilidi">
+      <div class="lock-wallpaper" id="lockWallpaper" aria-hidden="true"></div>
+      <div class="lock-top">
+        <p class="lock-date" id="lockDate"></p>
+        <p class="lock-time" id="lockTime">00:00</p>
+      </div>
+
+      <div class="lock-entry">
+        <p class="lock-hint" id="lockHint">Şifre: bizim şifremiz</p>
+        <div class="dots" id="lockDots" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="keypad" id="lockKeys">
+        <button type="button" data-key="1">1</button>
+        <button type="button" data-key="2">2</button>
+        <button type="button" data-key="3">3</button>
+        <button type="button" data-key="4">4</button>
+        <button type="button" data-key="5">5</button>
+        <button type="button" data-key="6">6</button>
+        <button type="button" data-key="7">7</button>
+        <button type="button" data-key="8">8</button>
+        <button type="button" data-key="9">9</button>
+        <span></span>
+        <button type="button" data-key="0">0</button>
+        <button type="button" class="key-erase" data-key="erase" aria-label="Sil">Sil</button>
+      </div>
+    </section>
+
+    <section class="screen letter" data-screen="letter" aria-label="Mektup">
+      <figure class="photo" id="finalPhoto">
+        <img id="finalPhotoImg" alt="">
+        <figcaption class="photo-empty">fotoğraf buraya</figcaption>
+      </figure>
+      <article class="letter-paper">
+        <p class="letter-to" id="letterTo"></p>
+        <div class="letter-text" id="letterText"></div>
+        <p class="letter-from" id="letterFrom"></p>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js?v=5"></script>
+</body>
+</html>
