@@ -81,6 +81,41 @@ body {
   align-items: center;
   justify-content: space-between;
   min-height: 20px;
+  padding-right: 46px;
+}
+
+.music {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, calc(50% - 214px));
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(7, 20, 23, .6);
+  color: var(--amber-soft);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.music[hidden] { display: none; }
+.music svg { width: 20px; height: 20px; }
+.music .music-mute { display: none; }
+.music.is-off .music-waves { display: none; }
+.music.is-off .music-mute { display: inline; }
+
+.yt {
+  position: fixed;
+  top: 0;
+  left: -400px;
+  width: 200px;
+  height: 200px;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .scene-place {

@@ -1007,5 +1007,72 @@ function openLetter() {
   show("letter");
 }
 
+/* Music */
+
+const SONG_ID = "0VYDkl3EMRk";
+const musicBtn = $("musicBtn");
+let player = null;
+let playerReady = false;
+let musicOn = true;
+let heard = false;
+let started = false;
+
+window.onYouTubeIframeAPIReady = () => {
+  player = new YT.Player("ytPlayer", {
+    width: 200,
+    height: 200,
+    videoId: SONG_ID,
+    playerVars: { autoplay: 1, mute: 1, loop: 1, playlist: SONG_ID, controls: 0, playsinline: 1 },
+    events: {
+      onReady() {
+        playerReady = true;
+        musicBtn.hidden = false;
+        if (heard && musicOn) startMusic();
+      },
+    },
+  });
+};
+
+const ytScript = document.createElement("script");
+ytScript.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(ytScript);
+
+function startMusic() {
+  if (!playerReady) return;
+  if (!started) {
+    started = true;
+    player.seekTo(0, true);
+  }
+  player.unMute();
+  player.setVolume(55);
+  player.playVideo();
+}
+
+function renderMusic() {
+  musicBtn.classList.toggle("is-off", !musicOn);
+  musicBtn.setAttribute("aria-label", musicOn ? "Müziği kapat" : "Müziği aç");
+}
+
+function firstGesture(event) {
+  if (heard || event.target.closest?.("#musicBtn")) return;
+  heard = true;
+  if (musicOn) startMusic();
+}
+
+document.addEventListener("click", firstGesture, true);
+document.addEventListener("keydown", firstGesture, true);
+
+musicBtn.addEventListener("click", () => {
+  if (!heard) {
+    heard = true;
+    musicOn = true;
+  } else {
+    musicOn = !musicOn;
+  }
+  if (musicOn) startMusic();
+  else if (playerReady) player.pauseVideo();
+  renderMusic();
+});
+
 openCafe(0);
 setStage(0);
