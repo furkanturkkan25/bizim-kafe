@@ -1009,10 +1009,12 @@ function openLetter() {
 
 /* Music */
 
-const SONG_ID = "0VYDkl3EMRk";
+// The official video (pl-V1ZjhbUk) blocks embedding, so these are uploads of the same Ellerine Sağlık recording, tried in order.
+const SONG_IDS = ["_vJrONg1zyU", "UEEW8LiDRTw", "T_-DFsoPggQ"];
 const musicBtn = $("musicBtn");
 let player = null;
 let playerReady = false;
+let songIndex = 0;
 let musicOn = true;
 let heard = false;
 let started = false;
@@ -1021,13 +1023,23 @@ window.onYouTubeIframeAPIReady = () => {
   player = new YT.Player("ytPlayer", {
     width: 200,
     height: 200,
-    videoId: SONG_ID,
-    playerVars: { autoplay: 1, mute: 1, loop: 1, playlist: SONG_ID, controls: 0, playsinline: 1 },
+    videoId: SONG_IDS[0],
+    playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1 },
     events: {
       onReady() {
         playerReady = true;
         musicBtn.hidden = false;
         if (heard && musicOn) startMusic();
+      },
+      onStateChange(event) {
+        if (event.data === YT.PlayerState.ENDED) {
+          player.seekTo(0, true);
+          player.playVideo();
+        }
+      },
+      onError() {
+        songIndex += 1;
+        if (songIndex < SONG_IDS.length) player.loadVideoById(SONG_IDS[songIndex]);
       },
     },
   });
